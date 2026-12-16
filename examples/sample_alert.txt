@@ -1,0 +1,16 @@
+[EDR] Suspicious outbound connection - host WS-0142 (10.20.4.17)
+
+Process powershell.exe (PID 6120) downloaded a file from hxxp://malware-test[.]example/payload.bin
+and dropped it as C:\Users\Public\update.exe.
+
+Network:
+  - 8.8.8.8:53        (DNS lookup)
+  - 1.1.1.1:443       (DoH)
+  - 185.220.101[.]1:9001  outbound, 14 connections
+  - beacon domain: cdn-sync.example[.]net
+
+File hashes (EICAR test file, safe to share):
+  MD5    44d88612fea8a8f36de82e1278abb02f
+  SHA256 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f
+
+Reported by: soc-l1@example.org

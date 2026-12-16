@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ioc-enricher"
+version = "0.1.0"
+description = "Enrich IPs, domains, URLs and file hashes with VirusTotal, AbuseIPDB, AlienVault OTX and Shodan for fast SOC triage."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Abdulla Satanov" }]
+keywords = ["soc", "blue-team", "threat-intelligence", "ioc", "virustotal", "abuseipdb", "dfir"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+dependencies = ["requests>=2.28"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+ioc-enricher = "ioc_enricher.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dulqa/ioc-enricher"
+
+[tool.setuptools.packages.find]
+include = ["ioc_enricher*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
